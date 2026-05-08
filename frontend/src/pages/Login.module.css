@@ -1,0 +1,203 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ─── Brand panel (left) ─── */
+.brandPanel {
+  background: linear-gradient(160deg, #1E1256 0%, #2D1A7A 60%, #3A2070 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.brandContent {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.brandLogo {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  margin-bottom: 20px;
+}
+
+.brandTitle {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #F0C020;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.brandTagline {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+}
+
+.brandDivider {
+  width: 48px;
+  height: 2px;
+  background: rgba(240, 192, 32, 0.4);
+  border-radius: 2px;
+  margin: 24px auto;
+}
+
+.brandDesc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 300px;
+  line-height: 1.7;
+}
+
+.brandFooter {
+  position: absolute;
+  bottom: 24px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+/* Decorative shapes */
+.deco1 {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(240, 192, 32, 0.07);
+  pointer-events: none;
+}
+
+.deco2 {
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(107, 77, 176, 0.3);
+  pointer-events: none;
+}
+
+.deco3 {
+  position: absolute;
+  top: 40%;
+  right: 10%;
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgba(240, 192, 32, 0.12);
+  border-radius: 16px;
+  transform: rotate(20deg);
+  pointer-events: none;
+}
+
+/* ─── Form panel (right) ─── */
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 48px 40px;
+}
+
+.formContent {
+  width: 100%;
+  max-width: 380px;
+}
+
+.formHeader {
+  margin-bottom: 32px;
+}
+
+.formHeader h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a0a3c;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.formHeader p {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input {
+  height: 44px;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #4B2D8E, #6B4DB0);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.submitBtn:hover {
+  background: linear-gradient(135deg, #3A2070, #4B2D8E);
+  box-shadow: 0 6px 20px rgba(75, 45, 142, 0.38);
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.formFooter {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.formFooter a {
+  color: #6B4DB0;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.formFooter a:hover {
+  color: #4B2D8E;
+  text-decoration: underline;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+  .container { grid-template-columns: 1fr; }
+  .brandPanel { display: none; }
+  .formPanel { padding: 32px 24px; }
+}

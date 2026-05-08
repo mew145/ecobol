@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVALUACIÓN PRÁCTICA - HITO 3 | SISTEMA FUNCIONAL</title>
+    <style>
+        :root {
+            --matrix-green: #00FF00;
+            --dark-bg: #000000;
+            --dim-green: #004400;
+            --soft-green: #0a2f0a;
+            --alert-red: #FF0000;
+            --table-border: #33cc33;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--matrix-green);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        #system-clock-fixed {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: var(--matrix-green);
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 2px solid var(--matrix-green);
+            text-align: center;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        #clock-display { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+        #ia-status { font-size: 8px; margin-top: 5px; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 1px solid var(--matrix-green);
+            padding: 30px 40px;
+            background-color: rgba(0, 5, 0, 0.85);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.15);
+        }
+
+        h1, h2 { text-align: center; text-transform: uppercase; }
+        h1 { font-size: 1.8rem; letter-spacing: 3px; border-bottom: 2px solid var(--matrix-green); display: inline-block; margin-bottom: 15px; padding-bottom: 8px; }
+        
+        .divider { border-bottom: 1px solid var(--dim-green); margin: 20px 0; }
+        
+        .section-header {
+            background-color: var(--dim-green);
+            color: #ffffff;
+            padding: 10px;
+            margin: 35px 0 20px 0;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            border-left: 4px solid var(--matrix-green);
+            border-right: 4px solid var(--matrix-green);
+        }
+
+        .instruction-box {
+            border: 1px dashed var(--matrix-green);
+            padding: 20px;
+            margin: 25px 0;
+            background-color: rgba(0, 30, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .requirement {
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 3px solid var(--dim-green);
+            background-color: rgba(0, 20, 0, 0.2);
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        
+        .requirement-title { 
+            font-weight: bold; 
+            color: #FFFFFF; 
+            background-color: var(--dim-green);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 1px solid var(--table-border);
+        }
+
+        th, td { 
+            border: 1px solid var(--table-border); 
+            padding: 10px 8px; 
+            text-align: left; 
+            vertical-align: top;
+        }
+        
+        th { background-color: var(--dim-green); color: #fff; }
+
+        code, .code-block {
+            background-color: #111;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #aaffaa;
+            font-family: monospace;
+        }
+
+        .folder-structure {
+            background-color: #0a0a0a;
+            padding: 18px;
+            border: 1px solid #2a2a2a;
+            font-family: monospace;
+            color: #bbffbb;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--dim-green);
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            #system-clock-fixed { display: none; }
+            .folder-structure { font-size: 0.6rem; white-space: pre-wrap; }
+        }
+
+        @media print {
+            #system-clock-fixed { display: none; }
+            body { background: white; color: black; }
+            .container { border: none; background: white; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="system-clock-fixed">
+    <span style="font-size: 8px;">⏱️ SISTEMA HORARIO</span>
+    <div id="clock-display">--:--:--</div>
+    <div id="ia-status">🔒 SESIÓN PROTEGIDA</div>
+</div>
+
+<div class="container">
+    <div style="text-align: center;">
+        <h1>EVALUACIÓN PRÁCTICA</h1>
+        <h2 style="font-size: 1.2rem;">HITO 3 - DESARROLLO DE SISTEMA FUNCIONAL</h2>
+        <div class="divider"></div>
+        <p style="font-size: 0.75rem;">INGENIERÍA DE SOFTWARE II | DOCENTE: ING. ÁLVARO CORONEL</p>
+    </div>
+
+    <div class="instruction-box">
+        <strong>📌 INSTRUCCIONES GENERALES</strong>
+        <ul style="margin-left: 25px; margin-top: 8px;">
+            <li>✅ <strong>Modalidad: Individual</strong> – Cada estudiante desarrolla su propio sistema.</li>
+            <li>✅ <strong>Tecnología libre</strong> – Puede usar cualquier lenguaje, framework y base de datos (SQL o NoSQL).</li>
+            <li>✅ El sistema debe ser <strong>funcional</strong> (interfaz, lógica de negocio, persistencia).</li>
+            <li>✅ Prohibido: IA generativa para escribir código (se evaluará originalidad y defensa oral).</li>
+            <li>✅ <strong>Entregables:</strong> Repositorio GitHub + Video demostrativo (5-7 min) + Documento PDF.</li>
+        </ul>
+    </div>
+
+    <!-- ================= CASO REAL: EMPRESA NACIONAL ================= -->
+    <div class="section-header">🏢 CASO REAL: EMPRESA DE CORREOS DE BOLIVIA (ECOBOL)</div>
+    
+    <div class="requirement">
+        <span class="requirement-title">CONTEXTO</span>
+        <strong>ECOBOL (Empresa de Correos de Bolivia)</strong> es la entidad estatal encargada del servicio postal en todo el territorio nacional. Actualmente enfrenta los siguientes problemas:
+        <ul style="margin-top: 10px; margin-left: 25px;">
+            <li>✉️ El registro de envíos (paquetes, cartas, documentos) se realiza manualmente en cuadernos, generando pérdida de información y demoras.</li>
+            <li>📦 Los clientes no pueden rastrear sus paquetes en línea. Cada vez que quieren saber el estado de un envío deben llamar o ir a la oficina.</li>
+            <li>🗺️ No hay un sistema centralizado que muestre la carga de trabajo por sucursal (La Paz, Cochabamba, Santa Cruz, Oruro, Potosí, Tarija, Sucre, Trinidad, Cobija).</li>
+            <li>📊 La Gerencia Nacional no dispone de estadísticas en tiempo real sobre volúmenes de envío, tiempos de entrega o sucursales más saturadas.</li>
+            <li>⚠️ No hay control de inventario de paquetes pendientes de entrega ni alertas de paquetes retrasados.</li>
+        </ul>
+    </div>
+
+    <div class="requirement">
+        <span class="requirement-title">OBJETIVO DEL SISTEMA</span>
+        Desarrollar un <strong>Sistema de Gestión de Envíos Postales</strong> para ECOBOL que permita:
+        <ul style="margin-top: 10px; margin-left: 25px;">
+            <li>✔️ Registro digital de envíos (remitente, destinatario, peso, tipo de servicio, sucursal de origen y destino).</li>
+            <li>✔️ Generación de un <strong>código único de rastreo</strong> para cada envío.</li>
+            <li>✔️ Actualización de estados del paquete: <code>Registrado</code> → <code>En tránsito</code> → <code>En sucursal de destino</code> → <code>Entregado</code>.</li>
+            <li>✔️ Portal público de consulta de estado usando el código de rastreo.</li>
+            <li>✔️ Panel administrativo para empleados (registrar envíos, actualizar estados).</li>
+            <li>✔️ Dashboard gerencial con indicadores: cantidad de envíos por sucursal, por estado, entregas a tiempo vs retrasadas.</li>
+            <li>✔️ Reportes exportables (PDF o CSV) de envíos por período y sucursal.</li>
+        </ul>
+    </div>
+
+    <div class="requirement">
+        <span class="requirement-title">REQUISITOS TÉCNICOS MÍNIMOS</span>
+        <ul style="margin-top: 10px; margin-left: 25px;">
+            <li>🔹 <strong>Backend:</strong> API REST con al menos 10 endpoints funcionales.</li>
+            <li>🔹 <strong>Frontend:</strong> Interfaz web (o aplicación de escritorio/móvil) con al menos 6 pantallas diferentes.</li>
+            <li>🔹 <strong>Base de datos:</strong> Al menos 5 tablas/colecciones con relaciones (ej. envíos, sucursales, clientes, usuarios, estados).</li>
+            <li>🔹 <strong>Autenticación:</strong> Dos roles mínimos: <code>Administrador</code> y <code>Empleado</code> (con permisos diferenciados).</li>
+            <li>🔹 <strong>Persistencia:</strong> Todos los datos deben almacenarse en una base de datos (no en memoria volátil).</li>
+            <li>🔹 <strong>Validaciones:</strong> Todos los formularios deben tener validación de datos (campos obligatorios, formatos correctos).</li>
+        </ul>
+    </div>
+
+    <!-- ================= ENTREGABLES Y FORMATO ================= -->
+    <div class="section-header">📦 ESTRUCTURA DEL REPOSITORIO (local)</div>
+    <div class="folder-structure">
+ECOBOl-Tracking-System/
+├── backend/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── utils/
+│   ├── tests/
+│   ├── config/
+│   ├── package.json / requirements.txt / pom.xml
+│   └── README.md (instrucciones de instalación y ejecución)
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── styles/
+│   │   └── assets/
+│   ├── public/
+│   └── README.md
+├── database/
+│   ├── schema.sql (si es SQL) o scripts de migración
+│   └── seeds/ (datos de prueba)
+├── docs/
+│   ├── uml/
+│   │   ├── casos_de_uso.png
+│   │   ├── diagrama_clases.png
+│   │   ├── diagrama_secuencia.png
+│   │   └── diagrama_actividades.png
+│   ├── arquitectura/
+│   │   └── diagrama_arquitectura.png
+│   ├── pantallas/
+│   │   └── (capturas de todas las pantallas)
+│   ├── informe_final.pdf
+│   └── video_demo_enlace.txt
+├── README.md (descripción general del proyecto)
+└── .gitignore
+    </div>
+
+    <div class="section-header">📄 DOCUMENTO PDF - CONTENIDO OBLIGATORIO</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0; font-size: 0.85rem;">
+        <p><strong>El documento PDF debe seguir este orden:</strong></p>
+        <ol style="margin-left: 25px;">
+            <li><strong>Carátula</strong> – Nombre, CI, materia, docente, fecha, título del proyecto.</li>
+            <li><strong>Resumen ejecutivo</strong> – Explicación del problema y solución propuesta (máx. 1 página).</li>
+            <li><strong>Análisis y requisitos</strong> – Lista de requisitos funcionales (10+) y no funcionales (5+).</li>
+            <li><strong>Modelos UML</strong> – Diagrama de casos de uso, clases, secuencia y actividades (imágenes).</li>
+            <li><strong>Arquitectura de software</strong> – Estilo elegido, justificación, diagrama de arquitectura.</li>
+            <li><strong>Middleware y sistemas distribuidos</strong> – Si aplica, explicar uso de colas, API Gateway, etc.</li>
+            <li><strong>Decisiones tecnológicas</strong> – Lenguajes, frameworks, base de datos (justificados).</li>
+            <li><strong>Refactorización aplicada</strong> – Code smells identificados y mejoras implementadas (mínimo 2).</li>
+            <li><strong>Manual de usuario</strong> – Instrucciones básicas de uso del sistema.</li>
+            <li><strong>Manual de instalación</strong> – Pasos para ejecutar el proyecto en otro equipo.</li>
+            <li><strong>Conclusiones</strong> – Aprendizajes y recomendaciones para ECOBOL.</li>
+            <li><strong>Declaración jurada</strong> – Texto manuscrito escaneado o digital: "Declaro que este trabajo es de mi autoría, no he utilizado IA generativa para escribir código, y el sistema es funcional."</li>
+        </ol>
+    </div>
+
+    <div class="section-header">🎥 VIDEO DEMOSTRATIVO (5-7 minutos)</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0;">
+        <p><strong>Requisitos del video:</strong></p>
+        <ul style="margin-left: 25px;">
+            <li>🎬 <strong>Introducción (30 seg):</strong> Presentación personal y explicación del problema de ECOBOL.</li>
+            <li>⚙️ <strong>Demostración de funcionalidades (4-5 min):</strong>
+                <ul>
+                    <li>Registro de un nuevo envío.</li>
+                    <li>Generación y consulta de código de rastreo.</li>
+                    <li>Actualización de estados (empleado/admin).</li>
+                    <li>Dashboard gerencial (gráficos o indicadores).</li>
+                    <li>Generación de un reporte.</li>
+                </ul>
+            </li>
+            <li>🏛️ <strong>Arquitectura explicada (1 min):</strong> Muestre el diagrama y explique el estilo elegido.</li>
+            <li>🔧 <strong>Refactorización (30 seg):</strong> Mencione un code smell que corrigió y cómo lo hizo.</li>
+            <li>📌 <strong>Cierre (30 seg):</strong> Conclusiones y enlace al repositorio.</li>
+        </ul>
+        <p><strong>Subir a YouTube (modo no listado) o Google Drive</strong> e incluir el enlace en el archivo <code>video_demo_enlace.txt</code> dentro de la carpeta <code>/docs</code>.</p>
+    </div>
+
+    <div class="section-header">📤 FORMATO DE ENTREGA FINAL</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0;">
+        <p><strong>El estudiante debe entregar:</strong></p>
+        <ol style="margin-left: 25px;">
+            <li><strong>Enlace al repositorio GitHub</strong> (debe ser público o con acceso otorgado al docente).</li>
+            <li><strong>Documento PDF</strong> (nombre: <code>Apellido_Nombre_ECOBOL.pdf</code>) subido a Moodle.</li>
+            <li><strong>Enlace del video</strong> (en el mismo PDF o en archivo de texto aparte dentro del repositorio).</li>
+        </ol>
+        <p>⚠️ <strong>No se aceptarán entregas que no incluyan los tres componentes (local + PDF + video).</strong></p>
+    </div>
+
+    <!-- ================= ESTRUCTURA DE LA BD ================= -->
+    <div class="section-header">🗄️ ESTRUCTURA MÍNIMA DE BASE DE DATOS</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0; overflow-x: auto;">
+        <p><strong>Tablas/colecciones sugeridas (mínimo 5):</strong></p>
+        <table>
+            <thead><tr><th>Entidad</th><th>Atributos mínimos</th></tr></thead>
+            <tbody>
+                <tr><td><code>envios</code></td><td>id_envio, codigo_rastreo, remitente, destinatario, peso, tipo_servicio, id_sucursal_origen, id_sucursal_destino, id_estado, fecha_registro</td></tr>
+                <tr><td><code>sucursales</code></td><td>id_sucursal, nombre, ciudad, direccion, telefono</td></tr>
+                <tr><td><code>estados</code></td><td>id_estado, nombre (Registrado/En tránsito/En destino/Entregado), descripcion</td></tr>
+                <tr><td><code>usuarios</code></td><td>id_usuario, nombre, email, password_hash, rol (admin/empleado)</td></tr>
+                <tr><td><code>historial_estados</code></td><td>id_historial, id_envio, id_estado, fecha_hora, observacion</td></tr>
+            </tbody>
+        </table>
+        <p><em>Puede agregar más tablas según su diseño (ej. clientes, tipos de servicio, etc.)</em></p>
+    </div>
+
+    <!-- ================= HERRAMIENTAS SUGERIDAS ================= -->
+    <div class="section-header">🛠️ HERRAMIENTAS SUGERIDAS (LIBRE ELECCIÓN)</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0;">
+        <ul style="margin-left: 25px;">
+            <li><strong>Backend:</strong> Node.js/Express, Python/Django/Flask, Java/Spring Boot, PHP/Laravel, C#/.NET Core.</li>
+            <li><strong>Frontend:</strong> React, Vue, Angular, HTML/CSS/JS puro, o aplicaciones de escritorio con Electron/Tkinter.</li>
+            <li><strong>Base de datos:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, SQLite (para desarrollo local).</li>
+            <li><strong>Control de versiones:</strong> Git + GitHub (obligatorio).</li>
+            <li><strong>Diagramas UML:</strong> Draw.io, Lucidchart, PlantUML.</li>
+            <li><strong>Herramientas de refactorización (opcional para medir calidad):</strong> SonarQube, ESLint, Pylint.</li>
+        </ul>
+    </div>
+
+    <!-- ================= FECHAS Y CONDICIONES ================= -->
+    <div class="section-header">📅 CONDICIONES DE ENTREGA</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0;">
+        <ul style="margin-left: 25px;">
+            <li>⏰ <strong>Plazo de desarrollo:</strong> Según calendario de la materia (consultar fechas en Moodle).</li>
+            <li>🔐 <strong>Individual:</strong> Código debe ser original. Se realizarán defensas orales aleatorias.</li>
+            <li>📝 <strong>Revisión de similitud:</strong> Códigos duplicados entre estudiantes serán anulados.</li>
+            <li>🎤 <strong>Defensa oral opcional:</strong> El docente podrá citar a cualquier estudiante para explicar su código y decisiones arquitectónicas.</li>
+        </ul>
+    </div>
+
+    <!-- ================= CRITERIOS GENERALES ================= -->
+    <div class="section-header">📊 CRITERIOS DE EVALUACIÓN (DOCENTE)</div>
+    <div style="background-color: #0a0a0a; padding: 15px; border-radius: 6px; margin: 10px 0;">
+        <table>
+            <thead><tr><th>Aspecto evaluado</th><th>Descripción</th></tr></thead>
+            <tbody>
+                <tr><td>Cumplimiento de requisitos</td><td>El sistema cubre todas las funcionalidades solicitadas.</td></tr>
+                <tr><td>Calidad del código</td><td>Organización, legibilidad, buenas prácticas, principios SOLID.</td></tr>
+                <tr><td>Arquitectura y middleware</td><td>Justificación clara del estilo arquitectónico y uso de middleware si aplica.</td></tr>
+                <tr><td>Documentación</td><td>UML completo, manuales, informe bien estructurado.</td></tr>
+                <tr><td>Refactorización evidenciada</td><td>Identificación de code smells y mejoras aplicadas.</td></tr>
+                <tr><td>Video demostrativo</td><td>Claridad, cobertura de funcionalidades, duración adecuada.</td></tr>
+                <tr><td>Repositorio GitHub</td><td>Estructura ordenada, README claro, commits significativos.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">⚠️ ADVERTENCIA IMPORTANTE</div>
+    <div style="background-color: #1a0000; padding: 15px; border-radius: 6px; border-left: 4px solid #ff0000; margin: 10px 0;">
+        <p style="color: #ff8888;">El uso de <strong>ChatGPT, Copilot o cualquier IA generativa para escribir código funcional</strong> está <strong>TERMINANTEMENTE PROHIBIDO</strong>. El docente utilizará herramientas de detección de similitud y estilo. Si se detecta código generado por IA, la evaluación será calificada con <strong>cero (0)</strong> y se reportará a la dirección académica.</p>
+    </div>
+
+    <div class="footer-note">
+        <strong>UNIVERSIDAD PRIVADA FRANZ TAMAYO | INGENIERÍA DE SOFTWARE II</strong><br>
+        DOCENTE: ING. ÁLVARO GABRIEL CORONEL CENTELLAS<br>
+        © 2026 – Evaluación práctica individual – Sistema funcional para ECOBOL
+    </div>
+</div>
+
+<script>
+    (function() {
+        const clockDisplay = document.getElementById('clock-display');
+        const iaStatus = document.getElementById('ia-status');
+        let sessionSeconds = 0;
+        const CHECK_INTERVAL = 25 * 60;
+
+        function updateClock() {
+            const now = new Date();
+            clockDisplay.textContent = now.toLocaleTimeString('es-ES', { hour12: false });
+            sessionSeconds++;
+            if (sessionSeconds % CHECK_INTERVAL === 0 && sessionSeconds !== 0) {
+                alert("[SISTEMA] Verificación de integridad de sesión completada.");
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                iaStatus.innerHTML = "⚠️ ALERTA: CAMBIO DE VENTANA";
+                iaStatus.style.color = "#FF5555";
+            } else {
+                setTimeout(() => {
+                    iaStatus.innerHTML = "🔒 SESIÓN PROTEGIDA";
+                    iaStatus.style.color = "#00FF00";
+                }, 3000);
+                iaStatus.innerHTML = "👁️ RETORNO VISUAL";
+                iaStatus.style.color = "#FFAA00";
+            }
+        });
+    })();
+</script>
+</body>
+</html>

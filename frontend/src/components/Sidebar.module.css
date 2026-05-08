@@ -1,0 +1,181 @@
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #1E1256;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.brandLogo {
+  height: 32px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #F0C020;
+  line-height: 1;
+}
+
+.brandSub {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.quickAction {
+  padding: 14px 12px 6px;
+}
+
+.newBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: rgba(240, 192, 32, 0.12);
+  color: #F0C020;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(240, 192, 32, 0.25);
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+.newBtn:hover {
+  background: rgba(240, 192, 32, 0.22);
+  border-color: rgba(240, 192, 32, 0.45);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  margin-top: 4px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.845rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  transition: background 0.12s, color 0.12s;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.linkActive {
+  background: rgba(240, 192, 32, 0.12) !important;
+  color: #F0C020 !important;
+  font-weight: 600;
+  border-left-color: #F0C020;
+}
+
+.badge {
+  margin-left: auto;
+  background: #e02424;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(240, 192, 32, 0.2);
+  color: #F0C020;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  font-size: 0.65rem;
+  color: rgba(240, 192, 32, 0.7);
+  text-transform: capitalize;
+  margin-top: 1px;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.logoutBtn:hover {
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.07);
+}

@@ -1,0 +1,16 @@
+VIDEO DEMOSTRATIVO - ECOBOL Sistema de Gestión de Envíos
+Duración: 5-7 minutos
+
+Enlace: [COMPLETAR DESPUÉS DE SUBIR A YOUTUBE/GOOGLE DRIVE]
+
+Contenido del video:
+1. (0:00 - 0:30) Presentación personal y problema de ECOBOL
+2. (0:30 - 4:30) Demostración de funcionalidades:
+   - Registro de nuevo envío con código de rastreo
+   - Consulta pública de rastreo
+   - Actualización de estados (empleado/admin)
+   - Dashboard gerencial con gráficos
+   - Generación y descarga de reporte CSV
+3. (4:30 - 5:30) Explicación de arquitectura (layered + REST API)
+4. (5:30 - 6:00) Refactorización: errorHandler middleware + constants.js
+5. (6:00 - 6:30) Conclusiones y enlace al repositorio GitHub
